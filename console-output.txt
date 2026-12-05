@@ -1,0 +1,257 @@
+======================================================================
+ PROG2004 Assessment 2 - Theme Park Attraction and Visitor Management
+ Xinyang Dong (25258567)
+======================================================================
+
+--- PART 1: THE PARK'S PEOPLE ----------------------------------------
+Staff and visitors created:
+  [Staff] id=201, name=Mia Chen, age=34, position=Ride Supervisor, yearsOfService=6
+  [Staff] id=202, name=Noah Brooks, age=27, position=Show Host, yearsOfService=0
+  [Visitor] id=1001, name=Ava Patel, age=26, ticket=DAY_PASS, loyaltyPoints=120
+  [Visitor] id=1002, name=Liam Wu, age=19, ticket=SEASON_PASS, loyaltyPoints=310
+  [Visitor] id=1003, name=Sofia Rossi, age=41, ticket=DAY_PASS, loyaltyPoints=40
+  [Visitor] id=1004, name=Ethan Kim, age=19, ticket=DAY_PASS, loyaltyPoints=0
+Visitors ordered by age (natural ordering of Visitor):
+  1. Liam Wu, age 19
+  2. Ethan Kim, age 19
+  3. Ava Patel, age 26
+  4. Sofia Rossi, age 41
+Is a second object for visitor 1001 the same person? true (same hash code: true)
+Invalid visitor rejected: Person id must contain digits only but was: V-1005
+Invalid age rejected: Age must be between 0 and 120 but was: 150
+
+--- PART 2: ATTRACTIONS, OPERATORS AND INSPECTIONS -------------------
+Attractions and facility created:
+  Ride 501 (Thunder Coaster): capacity 4, waiting 0, served 0, cycles 0, topSpeed=80 km/h, open=true, lastInspection=no inspection recorded
+  Show 502 (Starlight Circus): capacity 6, waiting 0, served 0, cycles 0, duration=45 min, inspectable=no
+  Toilet 901 (Adventure Zone, Block B): open=true, lastInspection=no inspection recorded
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 501 (Thunder Coaster)
+[OPERATOR] Noah Brooks (staff 202) is now operating Ride 501 (Thunder Coaster)
+[OPERATOR] Noah Brooks (staff 202) has been removed from Ride 501 (Thunder Coaster)
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 501 (Thunder Coaster)
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 502 (Starlight Circus)
+[INSPECTION] Mia Chen (staff 201, Ride Supervisor) starts inspecting Ride 501 (Thunder Coaster)
+[INSPECTION] Ride 501 (Thunder Coaster) is now CLOSED and out of service
+[INSPECTION] Result recorded for Ride 501 (Thunder Coaster): Brake pads replaced, harness tested
+[INSPECTION] Ride 501 (Thunder Coaster) is OPEN again (last result: Brake pads replaced, harness tested (inspected by Mia Chen))
+Ride open again after inspection? true | last result: Brake pads replaced, harness tested (inspected by Mia Chen)
+[INSPECTION] Mia Chen (staff 201, Ride Supervisor) starts inspecting Toilet 901 (Adventure Zone, Block B)
+[INSPECTION] Toilet 901 (Adventure Zone, Block B) is now CLOSED and out of service
+[INSPECTION] Result recorded for Toilet 901 (Adventure Zone, Block B): Cleaned and supplies restocked
+[INSPECTION] Toilet 901 (Adventure Zone, Block B) is OPEN again (last result: Cleaned and supplies restocked (inspected by Mia Chen))
+Is a show inspectable? false (a show is performers on a stage, so it is not)
+Is a toilet an attraction? false (a facility, so no)
+
+--- PART 3: THE WAITING LINE -----------------------------------------
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 503 (River Rapids)
+[LINE] Grace Lee (visitor 1101, age 31) joined the line at Ride 503 (River Rapids). Waiting: 1
+[LINE] Omar Haddad (visitor 1102, age 24) joined the line at Ride 503 (River Rapids). Waiting: 2
+[LINE] Isla Novak (visitor 1103, age 45) joined the line at Ride 503 (River Rapids). Waiting: 3
+[LINE] Ben Carter (visitor 1104, age 17) joined the line at Ride 503 (River Rapids). Waiting: 4
+[LINE] Waiting line at Ride 503 (River Rapids), 4 visitor(s), in arrival order:
+        1. [Visitor] id=1101, name=Grace Lee, age=31, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1102, name=Omar Haddad, age=24, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1103, name=Isla Novak, age=45, ticket=DAY_PASS, loyaltyPoints=0
+        4. [Visitor] id=1104, name=Ben Carter, age=17, ticket=DAY_PASS, loyaltyPoints=0
+[LINE] Next to be served at Ride 503: Grace Lee (visitor 1101). Still waiting: 3
+Served next (first in, first out): Grace Lee
+[LINE] Waiting line at Ride 503 (River Rapids), 3 visitor(s), in arrival order:
+        1. [Visitor] id=1102, name=Omar Haddad, age=24, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1103, name=Isla Novak, age=45, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1104, name=Ben Carter, age=17, ticket=DAY_PASS, loyaltyPoints=0
+[LINE] Ride 504 has nobody waiting, so nobody can be served
+
+--- PART 4: THE VISIT HISTORY ----------------------------------------
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 505 (Dolphin Theatre)
+[HISTORY] Zara Ali (visitor 1201) added to the history of Show 505. History now holds 1 visit(s)
+[HISTORY] Marco Silva (visitor 1202) added to the history of Show 505. History now holds 2 visit(s)
+[HISTORY] Zara Ali (visitor 1203) added to the history of Show 505. History now holds 3 visit(s)
+[HISTORY] Ada Chen (visitor 1204) added to the history of Show 505. History now holds 4 visit(s)
+[HISTORY] Zara Ali (visitor 1201) added to the history of Show 505. History now holds 5 visit(s)
+Visits recorded in the history: 5
+[HISTORY] Has Show 505 already served Marco Silva (visitor 1202)? yes
+[HISTORY] Has Show 505 already served Nina Petrova (visitor 1205)? no
+[HISTORY] Visit history of Show 505 (Dolphin Theatre), 5 visit(s) in service order:
+        1. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1202, name=Marco Silva, age=35, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1203, name=Zara Ali, age=22, ticket=DAY_PASS, loyaltyPoints=0
+        4. [Visitor] id=1204, name=Ada Chen, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        5. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+[HISTORY] Visit history of Show 505 ordered by age (youngest first):
+        1. [Visitor] id=1203, name=Zara Ali, age=22, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        4. [Visitor] id=1204, name=Ada Chen, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        5. [Visitor] id=1202, name=Marco Silva, age=35, ticket=DAY_PASS, loyaltyPoints=0
+[HISTORY] Visit history of Show 505 ordered by name, then age:
+        1. [Visitor] id=1204, name=Ada Chen, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1202, name=Marco Silva, age=35, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1203, name=Zara Ali, age=22, ticket=DAY_PASS, loyaltyPoints=0
+        4. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+        5. [Visitor] id=1201, name=Zara Ali, age=28, ticket=DAY_PASS, loyaltyPoints=0
+
+--- PART 5: OPERATING AN ATTRACTION ----------------------------------
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 506 (Sky Swing)
+[LINE] Ruby Adams (visitor 1301, age 23) joined the line at Ride 506 (Sky Swing). Waiting: 1
+[LINE] Kai Tanaka (visitor 1302, age 29) joined the line at Ride 506 (Sky Swing). Waiting: 2
+[LINE] Lea Fischer (visitor 1303, age 16) joined the line at Ride 506 (Sky Swing). Waiting: 3
+Ride before running: Ride 506 (Sky Swing): capacity 2, waiting 3, served 0, cycles 0, topSpeed=45 km/h, open=true, lastInspection=no inspection recorded
+[CYCLE] Ride 506 dispatched Ruby Adams (visitor 1301, age 23)
+[CYCLE] Ride 506 dispatched Kai Tanaka (visitor 1302, age 29)
+[CYCLE] Cycle 1 completed at Ride 506 (Sky Swing): 2 visitor(s) this cycle, 1 still waiting, 2 seat(s) served today
+Ride after one cycle: Ride 506 (Sky Swing): capacity 2, waiting 1, served 2, cycles 1, topSpeed=45 km/h, open=true, lastInspection=no inspection recorded
+[CYCLE] Ride 506 dispatched Lea Fischer (visitor 1303, age 16)
+[CYCLE] Cycle 2 completed at Ride 506 (Sky Swing): 1 visitor(s) this cycle, 0 still waiting, 3 seat(s) served today
+[LINE] Waiting line at Ride 506 (Sky Swing), 0 visitor(s), in arrival order:
+        (the line is empty)
+[HISTORY] Visit history of Ride 506 (Sky Swing), 3 visit(s) in service order:
+        1. [Visitor] id=1301, name=Ruby Adams, age=23, ticket=DAY_PASS, loyaltyPoints=0
+        2. [Visitor] id=1302, name=Kai Tanaka, age=29, ticket=DAY_PASS, loyaltyPoints=0
+        3. [Visitor] id=1303, name=Lea Fischer, age=16, ticket=DAY_PASS, loyaltyPoints=0
+Cycles run so far: 2
+[CYCLE] Ride 506 (Sky Swing) REFUSED to run: nobody is waiting in the queue
+[LINE] Hugo Martin (visitor 1304, age 38) joined the line at Ride 506 (Sky Swing). Waiting: 1
+[OPERATOR] Mia Chen (staff 201) has been removed from Ride 506 (Sky Swing)
+[CYCLE] Ride 506 (Sky Swing) REFUSED to run: no operator is assigned
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 506 (Sky Swing)
+Ride closed for inspection? true
+[CYCLE] Ride 506 (Sky Swing) REFUSED to run: the ride is CLOSED for a safety inspection
+Ride closed after the inspection finished? false
+Show before running (nobody waiting, no operator): Show 507 (Laser Orchestra): capacity 4, waiting 0, served 0, cycles 0, duration=40 min, inspectable=no
+[CYCLE] Show 507 (Laser Orchestra) REFUSED to run: no operator is assigned
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 507 (Laser Orchestra)
+[CYCLE] Cycle 1 completed at Show 507 (Laser Orchestra): 0 visitor(s) this cycle, 0 still waiting, 0 seat(s) served today - the performance went ahead to an empty house
+Show after an empty performance: Show 507 (Laser Orchestra): capacity 4, waiting 0, served 0, cycles 1, duration=40 min, inspectable=no
+[LINE] Mia Novak (visitor 1305, age 21) joined the line at Show 507 (Laser Orchestra). Waiting: 1
+[LINE] Tom Reed (visitor 1306, age 33) joined the line at Show 507 (Laser Orchestra). Waiting: 2
+[CYCLE] Show 507 admitted Mia Novak (visitor 1305, age 21)
+[CYCLE] Show 507 admitted Tom Reed (visitor 1306, age 33)
+[CYCLE] Cycle 2 completed at Show 507 (Laser Orchestra): 2 visitor(s) this cycle, 0 still waiting, 2 seat(s) served today
+Show after a performance with an audience: Show 507 (Laser Orchestra): capacity 4, waiting 0, served 2, cycles 2, duration=40 min, inspectable=no
+
+--- PART 6: MANAGING THE PARK ----------------------------------------
+[PARK] Registered Ride 601 (Comet Chaser) in Sunshine Valley Theme Park. Attractions now: 1
+[PARK] Registered Show 602 (Night Gala) in Sunshine Valley Theme Park. Attractions now: 2
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 601 (Comet Chaser)
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 602 (Night Gala)
+[LINE] Ava Patel (visitor 1401, age 26) joined the line at Ride 601 (Comet Chaser). Waiting: 1
+[LINE] Liam Wu (visitor 1402, age 19) joined the line at Ride 601 (Comet Chaser). Waiting: 2
+[LINE] Ava Patel (visitor 1401, age 26) joined the line at Ride 601 (Comet Chaser). Waiting: 3
+[CYCLE] Ride 601 dispatched Ava Patel (visitor 1401, age 26)
+[CYCLE] Ride 601 dispatched Liam Wu (visitor 1402, age 19)
+[CYCLE] Ride 601 dispatched Ava Patel (visitor 1401, age 26)
+[CYCLE] Cycle 1 completed at Ride 601 (Comet Chaser): 3 visitor(s) this cycle, 0 still waiting, 3 seat(s) served today
+[LINE] Ava Patel (visitor 1401, age 26) joined the line at Show 602 (Night Gala). Waiting: 1
+[LINE] Sofia Rossi (visitor 1403, age 41) joined the line at Show 602 (Night Gala). Waiting: 2
+[CYCLE] Show 602 admitted Ava Patel (visitor 1401, age 26)
+[CYCLE] Show 602 admitted Sofia Rossi (visitor 1403, age 41)
+[CYCLE] Cycle 1 completed at Show 602 (Night Gala): 2 visitor(s) this cycle, 0 still waiting, 2 seat(s) served today
+[PARK] Seats served today at Sunshine Valley Theme Park:
+        601  Comet Chaser           Ride  seats served: 3
+        602  Night Gala             Show  seats served: 2
+[PARK] Distinct visitors admitted today at Sunshine Valley Theme Park: 3
+[PARK] Lookup 602: found Show 602 (Night Gala): capacity 5, waiting 0, served 2, cycles 1, duration=50 min, inspectable=no
+[PARK] Lookup 999: no attraction with that id in Sunshine Valley Theme Park
+
+--- PART 7: BACKING UP AND RESTORING THE PARK ------------------------
+[PARK] Registered Ride 701 (Thunder Coaster) in Sunshine Valley Theme Park. Attractions now: 1
+[PARK] Registered Show 702 (Starlight Circus) in Sunshine Valley Theme Park. Attractions now: 2
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 701 (Thunder Coaster)
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 702 (Starlight Circus)
+[LINE] Ava Patel (visitor 1501, age 26) joined the line at Ride 701 (Thunder Coaster). Waiting: 1
+[LINE] Liam Wu (visitor 1502, age 19) joined the line at Ride 701 (Thunder Coaster). Waiting: 2
+[CYCLE] Ride 701 dispatched Ava Patel (visitor 1501, age 26)
+[CYCLE] Ride 701 dispatched Liam Wu (visitor 1502, age 19)
+[CYCLE] Cycle 1 completed at Ride 701 (Thunder Coaster): 2 visitor(s) this cycle, 0 still waiting, 2 seat(s) served today
+[LINE] Sofia Rossi (visitor 1503, age 41) joined the line at Ride 701 (Thunder Coaster). Waiting: 1
+[LINE] Ava Patel (visitor 1501, age 26) joined the line at Show 702 (Starlight Circus). Waiting: 1
+[CYCLE] Show 702 admitted Ava Patel (visitor 1501, age 26)
+[CYCLE] Cycle 1 completed at Show 702 (Starlight Circus): 1 visitor(s) this cycle, 0 still waiting, 1 seat(s) served today
+[BACKUP] Saved 2 attraction(s), 2 staff member(s) and 3 visitor(s) to /home/user/Doubao/chats/38458575282627074/A2-XinyangDong/park-backup.txt
+[RESTORE] Read 12 line(s) from /home/user/Doubao/chats/38458575282627074/A2-XinyangDong/park-backup.txt
+[PARK] Registered Ride 701 (Thunder Coaster) in Sunshine Valley Theme Park. Attractions now: 1
+[PARK] Registered Show 702 (Starlight Circus) in Sunshine Valley Theme Park. Attractions now: 2
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 701 (Thunder Coaster)
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 702 (Starlight Circus)
+[LINE] Sofia Rossi (visitor 1503, age 41) joined the line at Ride 701 (Thunder Coaster). Waiting: 1
+[HISTORY] Ava Patel (visitor 1501) added to the history of Ride 701. History now holds 1 visit(s)
+[HISTORY] Liam Wu (visitor 1502) added to the history of Ride 701. History now holds 2 visit(s)
+[HISTORY] Ava Patel (visitor 1501) added to the history of Show 702. History now holds 1 visit(s)
+[RESTORE] Restored Sunshine Valley Theme Park with 2 attraction(s), 1 waiting visitor(s) and 3 recorded visit(s). Skipped records: 0
+Restored park: Park Sunshine Valley Theme Park with 2 attraction(s)
+[PARK] Seats served today at Sunshine Valley Theme Park:
+        701  Thunder Coaster        Ride  seats served: 2
+        702  Starlight Circus       Show  seats served: 1
+[PARK] Lookup 701: found Ride 701 (Thunder Coaster): capacity 4, waiting 1, served 2, cycles 1, topSpeed=80 km/h, open=true, lastInspection=no inspection recorded
+[PARK] Lookup 702: found Show 702 (Starlight Circus): capacity 6, waiting 0, served 1, cycles 1, duration=45 min, inspectable=no
+Ride operator preserved? true
+Ride waiting line size: original 1, restored 1 -> match true
+Ride history size: original 2, restored 2 -> match true
+Ride cycles: original 1, restored 1
+Show history size: original 1, restored 1 -> match true
+[LINE] Waiting line at Ride 701 (Thunder Coaster), 1 visitor(s), in arrival order:
+        1. [Visitor] id=1503, name=Sofia Rossi, age=41, ticket=DAY_PASS, loyaltyPoints=40
+[HISTORY] Visit history of Ride 701 (Thunder Coaster), 2 visit(s) in service order:
+        1. [Visitor] id=1501, name=Ava Patel, age=26, ticket=DAY_PASS, loyaltyPoints=120
+        2. [Visitor] id=1502, name=Liam Wu, age=19, ticket=SEASON_PASS, loyaltyPoints=310
+[CYCLE] Ride 701 dispatched Sofia Rossi (visitor 1503, age 41)
+[CYCLE] Cycle 2 completed at Ride 701 (Thunder Coaster): 1 visitor(s) this cycle, 0 still waiting, 3 seat(s) served today
+Restored ride ran a cycle; history is now 3 visit(s)
+Visitors are the same objects after restore? true (equality by id, compared with the original visitor)
+[RESTORE] Restore failed: the backup file backup-that-does-not-exist.txt does not exist
+[RESTORE] Read 7 line(s) from /home/user/Doubao/chats/38458575282627074/A2-XinyangDong/park-corrupted.txt
+[RESTORE] Skipped malformed line 4 (RIDE|801|Broken Record Ride): RIDE record needs 8 fields but has 3
+[RESTORE] Skipped malformed line 5 (VISITOR|1602|Omar Haddad|not-a-number|DAY_PASS|10): For input string: "not-a-number"
+[PARK] Registered Show 802 (Half Time Show) in Damaged Park. Attractions now: 1
+[OPERATOR] Mia Chen (staff 201) is now operating Show 802 (Half Time Show)
+[HISTORY] Grace Lee (visitor 1601) added to the history of Show 802. History now holds 1 visit(s)
+[RESTORE] Restored Damaged Park with 1 attraction(s), 0 waiting visitor(s) and 1 recorded visit(s). Skipped records: 2
+Damaged file still produced: Park Damaged Park with 1 attraction(s)
+[PARK] Seats served today at Damaged Park:
+        802  Half Time Show         Show  seats served: 1
+
+--- PART 8: RUNNING THE PARK CONCURRENTLY ----------------------------
+[PARK] Registered Ride 803 (Comet Chaser) in Sunshine Valley Theme Park. Attractions now: 1
+[PARK] Registered Show 804 (Laser Orchestra) in Sunshine Valley Theme Park. Attractions now: 2
+[OPERATOR] Mia Chen (staff 201) is now operating Ride 803 (Comet Chaser)
+[OPERATOR] Noah Brooks (staff 202) is now operating Show 804 (Laser Orchestra)
+[LINE] Ride Guest 1 (visitor 1701, age 20) joined the line at Ride 803 (Comet Chaser). Waiting: 1
+[LINE] Ride Guest 2 (visitor 1702, age 21) joined the line at Ride 803 (Comet Chaser). Waiting: 2
+[LINE] Ride Guest 3 (visitor 1703, age 22) joined the line at Ride 803 (Comet Chaser). Waiting: 3
+[LINE] Ride Guest 4 (visitor 1704, age 23) joined the line at Ride 803 (Comet Chaser). Waiting: 4
+[LINE] Ride Guest 5 (visitor 1705, age 24) joined the line at Ride 803 (Comet Chaser). Waiting: 5
+[LINE] Ride Guest 6 (visitor 1706, age 25) joined the line at Ride 803 (Comet Chaser). Waiting: 6
+[LINE] Show Guest 1 (visitor 1801, age 25) joined the line at Show 804 (Laser Orchestra). Waiting: 1
+[LINE] Show Guest 2 (visitor 1802, age 26) joined the line at Show 804 (Laser Orchestra). Waiting: 2
+[LINE] Show Guest 3 (visitor 1803, age 27) joined the line at Show 804 (Laser Orchestra). Waiting: 3
+[LINE] Show Guest 4 (visitor 1804, age 28) joined the line at Show 804 (Laser Orchestra). Waiting: 4
+[LINE] Show Guest 5 (visitor 1805, age 29) joined the line at Show 804 (Laser Orchestra). Waiting: 5
+Ride seats before running: 0, show seats before running: 0
+[CYCLE] Ride 803 dispatched Ride Guest 1 (visitor 1701, age 20)
+[CYCLE] Ride 803 dispatched Ride Guest 2 (visitor 1702, age 21)
+[CYCLE] Ride 803 dispatched Ride Guest 3 (visitor 1703, age 22)
+[CYCLE] Cycle 1 completed at Ride 803 (Comet Chaser): 3 visitor(s) this cycle, 3 still waiting, 3 seat(s) served today
+[CYCLE] Show 804 admitted Show Guest 1 (visitor 1801, age 25)
+[CYCLE] Show 804 admitted Show Guest 2 (visitor 1802, age 26)
+[CYCLE] Show 804 admitted Show Guest 3 (visitor 1803, age 27)
+[CYCLE] Show 804 admitted Show Guest 4 (visitor 1804, age 28)
+[CYCLE] Cycle 1 completed at Show 804 (Laser Orchestra): 4 visitor(s) this cycle, 1 still waiting, 4 seat(s) served today
+[CYCLE] Ride 803 dispatched Ride Guest 4 (visitor 1704, age 23)
+[CYCLE] Ride 803 dispatched Ride Guest 5 (visitor 1705, age 24)
+[CYCLE] Ride 803 dispatched Ride Guest 6 (visitor 1706, age 25)
+[CYCLE] Cycle 2 completed at Ride 803 (Comet Chaser): 3 visitor(s) this cycle, 0 still waiting, 6 seat(s) served today
+[CYCLE] Show 804 admitted Show Guest 5 (visitor 1805, age 29)
+[CYCLE] Cycle 2 completed at Show 804 (Laser Orchestra): 1 visitor(s) this cycle, 0 still waiting, 5 seat(s) served today
+[THREAD] pool-1-thread-1 finished the ride after 2 cycle(s)
+[CYCLE] Cycle 3 completed at Show 804 (Laser Orchestra): 0 visitor(s) this cycle, 0 still waiting, 5 seat(s) served today - the performance went ahead to an empty house
+[THREAD] pool-1-thread-2 finished the show after 3 cycle(s)
+All worker threads finished within the timeout? true
+Every submitted job completed? true
+Ride cycles: 2, ride seats: 6
+Show cycles: 3, show seats: 5
+Park-wide total served (updated by both attractions): 11
+Check: ride seats + show seats = 11
+
+======================================================================
+ End of simulation
+======================================================================
