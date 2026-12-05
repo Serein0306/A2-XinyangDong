@@ -1,0 +1,20 @@
+# Compiled output
+out/
+bin/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Files produced when the simulation runs
+park-backup.txt
+park-corrupted.txt
+
+# OS files
+.DS_Store
+Thumbs.db
